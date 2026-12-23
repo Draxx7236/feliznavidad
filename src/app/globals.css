@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: var(--font-pixelify), "Courier New", monospace;
+  --color-ink: #0c1029;
+  --color-night: #1a2149;
+  --color-dusk: #38366f;
+  --color-snow: #e6edfd;
+  --color-frost: #a9b9e2;
+  --color-amber: #ffc765;
+  --color-holly: #c8383f;
+  --color-pine: #2a6749;
+  --color-paper: #f8eed9;
+  --color-bark: #4a2c2a;
+}
+
+@custom-variant short (@media (max-height: 479px));
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #0c1029;
+  overscroll-behavior: none;
+}
+body {
+  font-family: var(--font-pixel);
+  /* This font's "fi" ligature looks like an A, which turns "fire" into "Are". */
+  font-variant-ligatures: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 4px solid #ffc765;
+  outline-offset: 4px;
+}
+
+/* Four hard-edged shadows make a frame with notched pixel corners. */
+@utility pixel-frame {
+  --edge: #0c1029;
+  box-shadow:
+    0 -4px 0 0 var(--edge),
+    0 4px 0 0 var(--edge),
+    -4px 0 0 0 var(--edge),
+    4px 0 0 0 var(--edge);
+}
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+dialog {
+  margin: auto;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(8 11 32 / 0.72);
+}
+dialog[open] {
+  animation: rise 0.32s steps(5);
+}
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.nudge {
+  animation: nudge 0.9s steps(2) infinite;
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-8deg) scale(2.4);
+    opacity: 0;
+  }
+}
+.stamp {
+  transform: rotate(-8deg);
+  animation: stamp 0.22s steps(4);
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open],
+  .nudge,
+  .stamp {
+    animation: none;
+  }
+}
+
+.airmail {
+  background: repeating-linear-gradient(135deg, #c8383f 0 12px, #f8eed9 12px 24px, #2a6749 24px 36px, #f8eed9 36px 48px);
+}
