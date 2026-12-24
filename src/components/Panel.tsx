@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ui } from "@/content";
 
 type Props = { title: string; onClose: () => void; children: React.ReactNode; className?: string };
 
@@ -32,7 +33,7 @@ export default function Panel({ title, onClose, children, className = "" }: Prop
         onClick={onClose}
         className="pixel-frame mx-auto mt-6 mb-2 block bg-amber px-6 py-2 text-lg text-ink hover:bg-paper"
       >
-        Back to the fire
+        {ui.back}
       </button>
     </dialog>
   );

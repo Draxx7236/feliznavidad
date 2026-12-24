@@ -5,7 +5,7 @@ type Song = { title: string; bpm: number; beats: number; pickup: number; tune: s
 
 export const SONGS: Song[] = [
   {
-    title: "Silent Night",
+    title: "Noche de paz",
     bpm: 84,
     beats: 3,
     pickup: 0,
@@ -15,7 +15,7 @@ export const SONGS: Song[] = [
     chords: "C C C C G G C C F F C C F F C C G G C C C G C C",
   },
   {
-    title: "O Christmas Tree",
+    title: "Oh, árbol de Navidad",
     bpm: 96,
     beats: 3,
     pickup: 0.5,
@@ -26,7 +26,7 @@ export const SONGS: Song[] = [
     chords: "C C G C C C G C C G G C C C G C",
   },
   {
-    title: "We Wish You a Merry Christmas",
+    title: "Te deseamos feliz Navidad",
     bpm: 126,
     beats: 3,
     pickup: 1,
@@ -36,7 +36,7 @@ export const SONGS: Song[] = [
     chords: "C F D G E A G C C G F G C G G C",
   },
   {
-    title: "Jingle Bells",
+    title: "Navidad, Navidad",
     bpm: 138,
     beats: 4,
     pickup: 0,

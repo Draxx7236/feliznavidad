@@ -182,11 +182,11 @@ export const STAR = [
 export type OrnamentKind = "red" | "gold" | "blue" | "cane" | "heart" | "star" | "bell";
 
 export const ORNAMENTS: Record<OrnamentKind, { name: string; rows: string[]; pal: Palette }> = {
-  red: { name: "red bauble", rows: ["...g...", "..rrr..", ".rwrrr.", ".rrrrd.", ".rrrdd.", "..ddd.."], pal: { g: "#ffd98a", r: "#e2444c", w: "#ffd6d0", d: "#99263a" } },
-  gold: { name: "gold bauble", rows: ["...g...", "..rrr..", ".rwrrr.", ".rrrrd.", ".rrrdd.", "..ddd.."], pal: { g: "#fff1c4", r: "#ffc34d", w: "#fff8dd", d: "#c97a26" } },
-  blue: { name: "blue bauble", rows: ["...g...", "..rrr..", ".rwrrr.", ".rrrrd.", ".rrrdd.", "..ddd.."], pal: { g: "#ffd98a", r: "#5fa8e8", w: "#e4f5ff", d: "#3563ad" } },
-  cane: { name: "candy cane", rows: ["..rwr..", ".w...r.", ".r...w.", ".....r.", ".....w.", ".....r.", ".....w."], pal: { r: "#e2444c", w: "#fff6ea" } },
-  heart: { name: "heart", rows: [".......", ".pp.pp.", "pwppppp", "ppppppd", ".ppppd.", "..ppd..", "...d..."], pal: { p: "#ff7d9c", w: "#ffe1e8", d: "#c24468" } },
-  star: { name: "star", rows: ["...y...", "...y...", "yyywyyy", ".yywyy.", "..yyy..", ".yy.yy.", ".y...y."], pal: { y: "#ffe07a", w: "#fffbe6" } },
-  bell: { name: "bell", rows: ["...r...", "..yyy..", ".ywyyo.", ".yyyyo.", ".yyyyo.", "yyyyyoo", "...k..."], pal: { r: "#e2444c", y: "#ffc34d", w: "#fff3c9", o: "#c97a26", k: "#7a4522" } },
+  red: { name: "bola roja", rows: ["...g...", "..rrr..", ".rwrrr.", ".rrrrd.", ".rrrdd.", "..ddd.."], pal: { g: "#ffd98a", r: "#e2444c", w: "#ffd6d0", d: "#99263a" } },
+  gold: { name: "bola dorada", rows: ["...g...", "..rrr..", ".rwrrr.", ".rrrrd.", ".rrrdd.", "..ddd.."], pal: { g: "#fff1c4", r: "#ffc34d", w: "#fff8dd", d: "#c97a26" } },
+  blue: { name: "bola azul", rows: ["...g...", "..rrr..", ".rwrrr.", ".rrrrd.", ".rrrdd.", "..ddd.."], pal: { g: "#ffd98a", r: "#5fa8e8", w: "#e4f5ff", d: "#3563ad" } },
+  cane: { name: "bastón de caramelo", rows: ["..rwr..", ".w...r.", ".r...w.", ".....r.", ".....w.", ".....r.", ".....w."], pal: { r: "#e2444c", w: "#fff6ea" } },
+  heart: { name: "corazón", rows: [".......", ".pp.pp.", "pwppppp", "ppppppd", ".ppppd.", "..ppd..", "...d..."], pal: { p: "#ff7d9c", w: "#ffe1e8", d: "#c24468" } },
+  star: { name: "estrella", rows: ["...y...", "...y...", "yyywyyy", ".yywyy.", "..yyy..", ".yy.yy.", ".y...y."], pal: { y: "#ffe07a", w: "#fffbe6" } },
+  bell: { name: "campana", rows: ["...r...", "..yyy..", ".ywyyo.", ".yyyyo.", ".yyyyo.", "yyyyyoo", "...k..."], pal: { r: "#e2444c", y: "#ffc34d", w: "#fff3c9", o: "#c97a26", k: "#7a4522" } },
 };

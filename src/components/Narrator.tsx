@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ui } from "@/content";
 
 type Props = { lines: string[]; action?: string; onDone: () => void };
 
@@ -44,7 +45,7 @@ export default function Narrator({ lines, action, onDone }: Props) {
       </span>
       {full && (
         <span className="nudge absolute right-4 bottom-2 text-base text-amber">
-          {isLast && action ? action : isLast ? "Close" : "Next"}
+          {isLast && action ? action : isLast ? ui.close : ui.next}
         </span>
       )}
     </button>

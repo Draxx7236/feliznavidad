@@ -6,21 +6,12 @@ import { MusicBox } from "@/lib/music";
 import { fresh, load, save, type Saved } from "@/lib/store";
 import { GIFT_IDS, startEngine, type Engine, type GiftId, type SceneState, type View } from "@/scene/engine";
 import { ORNAMENTS, type OrnamentKind } from "@/scene/sprites";
-import { CouponsPanel, LetterPanel, MemoriesPanel, OpenWhenPanel } from "./Gifts";
+import { CouponsPanel, LetterPanel, MemoriesPanel, NotesPanel } from "./Gifts";
 import Narrator from "./Narrator";
 import PixelSprite from "./PixelSprite";
 
 type Speech = { key: number; lines: string[]; action?: string; then?: () => void };
 type SecretId = "moon" | "cabin" | "snowman" | "fire" | "cat";
-
-const NAMES: Record<string, string> = {
-  moon: "The moon",
-  cabin: "The cabin",
-  snowman: "The snowman",
-  people: "The log by the fire",
-  fire: "The campfire",
-  cat: "The cat",
-};
 
 function endingLines() {
   const lines = [...text.ending];
@@ -28,7 +19,7 @@ function endingLines() {
     const [y, m, d] = text.backTogether.split("-").map(Number);
     const now = new Date();
     const days = Math.round((new Date(y, m - 1, d).getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 864e5);
-    if (days > 0) lines.splice(-1, 0, days === 1 ? "One more sleep until it's for real." : `${days} more sleeps until it's for real.`);
+    if (days > 0) lines.splice(-1, 0, text.countdown(days));
   }
   return lines;
 }
@@ -74,7 +65,7 @@ export default function Experience() {
     setSaved(s);
     if (s.ended) setFinale("seated");
     setReady(true);
-    say(s.opened.length ? text.introAgain : text.intro, "Turn on the lights", () => lightRef.current());
+    say(s.opened.length ? text.introAgain : text.intro, text.ui.lightsButton, () => lightRef.current());
     music.current = new MusicBox(setSong);
     engine.current = startEngine(canvas.current!, () => scene.current, setView, () => arrived());
     return () => {
@@ -125,7 +116,7 @@ export default function Experience() {
     const left = GIFT_IDS.length - opened.length;
     if (!isNew) return;
     if (left === 0) walkIn();
-    else say([left === 1 ? "One present left." : `${left} presents left.`]);
+    else say([text.ui.presentsLeft(left)]);
   }
 
   function hang(e: React.MouseEvent) {
@@ -157,7 +148,7 @@ export default function Experience() {
     setFinale("none");
     setLit(false);
     setSettled(false);
-    say(text.intro, "Turn on the lights", () => lightRef.current());
+    say(text.intro, text.ui.lightsButton, () => lightRef.current());
   }
 
   const decorating = panel === "ornaments";
@@ -167,7 +158,7 @@ export default function Experience() {
 
   return (
     <main className="fixed inset-0 select-none">
-      <h1 className="sr-only">Merry Christmas Eve</h1>
+      <h1 className="sr-only">{text.ui.pageTitle}</h1>
       <canvas ref={canvas} aria-hidden className="pixelated absolute inset-0 size-full" />
 
       {view.spots.map((s) => {
@@ -176,10 +167,10 @@ export default function Experience() {
         if (s.id === "tree" && lit && !decorating) return null;
         if (!gift && s.id !== "tree" && (!settled || decorating || busy)) return null;
         const label = gift
-          ? `Present ${GIFT_IDS.indexOf(gift) + 1}${saved.opened.includes(gift) ? ", already opened" : ""}`
+          ? text.ui.present(GIFT_IDS.indexOf(gift) + 1, saved.opened.includes(gift))
           : s.id === "tree"
-            ? decorating ? `Hang a ${ORNAMENTS[kind].name} on the tree` : "Turn on the tree lights"
-            : NAMES[s.id];
+            ? decorating ? text.ui.hangOnTree(ORNAMENTS[kind].name) : text.ui.lightTree
+            : text.ui.spots[s.id];
         return (
           <button
             key={s.id}
@@ -200,14 +191,14 @@ export default function Experience() {
         <button
           type="button"
           onClick={toggleMusic}
-          aria-label={playing ? `Turn off the music, now playing ${song}` : "Turn on the music"}
+          aria-label={playing ? text.ui.turnMusicOff(song) : text.ui.turnMusicOn}
           className="pixel-frame absolute top-[max(16px,env(safe-area-inset-top))] left-4 flex min-h-10 items-center gap-2.5 bg-night px-3 text-base text-snow [--edge:var(--color-dusk)] hover:bg-dusk"
         >
           <svg viewBox="0 0 11 9" shapeRendering="crispEdges" aria-hidden className="h-4.5 w-5.5 fill-amber">
             <path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM4 0h1v9H4z" />
             <path d={playing ? "M7 3h1v3H7zM9 1h1v1H9zM10 2h1v5h-1zM9 7h1v1H9z" : "M6 2h1v1H6zM7 3h1v1H7zM8 4h1v1H8zM9 5h1v1H9zM10 6h1v1h-1zM10 2h1v1h-1zM9 3h1v1H9zM7 5h1v1H7zM6 6h1v1H6z"} />
           </svg>
-          {playing ? song : "Music off"}
+          {playing ? song : text.ui.musicOff}
         </button>
       )}
 
@@ -215,7 +206,7 @@ export default function Experience() {
         {decorating ? (
           <div className="pixel-frame bg-night p-3 text-snow [--edge:var(--color-frost)]">
             <div className="flex items-center justify-between gap-3 text-lg leading-tight">
-              <p>Pick one, then tap the tree.</p>
+              <p>{text.ui.decorateHint}</p>
               <div className="flex gap-4">
                 <button
                   type="button"
@@ -223,9 +214,9 @@ export default function Experience() {
                   onClick={() => setSaved({ ...saved, hung: saved.hung.slice(0, -1) })}
                   className="min-h-9 text-frost disabled:opacity-40"
                 >
-                  Undo
+                  {text.ui.undo}
                 </button>
-                <button type="button" onClick={closeGift} className="min-h-9 bg-amber px-3 text-ink">Done</button>
+                <button type="button" onClick={closeGift} className="min-h-9 bg-amber px-3 text-ink">{text.ui.done}</button>
               </div>
             </div>
             <div className="mt-2 grid grid-cols-7 gap-1">
@@ -255,9 +246,9 @@ export default function Experience() {
           />
         ) : settled && !panel && finale !== "walking" ? (
           <div className="flex items-center justify-between text-lg text-snow [text-shadow:2px_2px_0_#0c1029]">
-            <p>{nextGift.length ? "Tap a present to open it." : "Stay as long as you like."}</p>
+            <p>{nextGift.length ? text.ui.tapPresent : text.ui.stay}</p>
             {saved.ended && (
-              <button type="button" onClick={startOver} className="min-h-11 underline decoration-2 underline-offset-4">Start over</button>
+              <button type="button" onClick={startOver} className="min-h-11 underline decoration-2 underline-offset-4">{text.ui.startOver}</button>
             )}
           </div>
         ) : null}
@@ -265,7 +256,7 @@ export default function Experience() {
 
       {panel === "letter" && <LetterPanel onClose={closeGift} />}
       {panel === "memories" && <MemoriesPanel onClose={closeGift} />}
-      {panel === "openwhen" && <OpenWhenPanel onClose={closeGift} />}
+      {panel === "notes" && <NotesPanel onClose={closeGift} />}
       {panel === "coupons" && (
         <CouponsPanel
           redeemed={saved.redeemed}

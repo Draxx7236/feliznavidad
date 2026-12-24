@@ -2,14 +2,14 @@ import { her, me } from "@/content";
 import { drawCat, drawPerson, drawSnowman, drawSprite, ORNAMENTS, STAR, type OrnamentKind } from "./sprites";
 import { drawGift, makeGlow, makeLayout, paintBackdrop, paintTree, type Backdrop, type GiftStyle, type Layout, type Tree } from "./world";
 
-export const GIFT_IDS = ["memories", "ornaments", "letter", "openwhen", "coupons"] as const;
+export const GIFT_IDS = ["memories", "ornaments", "letter", "notes", "coupons"] as const;
 export type GiftId = (typeof GIFT_IDS)[number];
 
 const GIFT_STYLE: Record<GiftId, GiftStyle> = {
   memories: { w: 18, h: 18, box: "#3f7fa8", ribbon: "#ffd76a" },
   ornaments: { w: 21, h: 14, box: "#e2a23c", ribbon: "#c8383f" },
   letter: { w: 22, h: 17, box: "#c8383f", ribbon: "#fff1d6" },
-  openwhen: { w: 19, h: 15, box: "#7a4a94", ribbon: "#ff9ecb" },
+  notes: { w: 19, h: 15, box: "#7a4a94", ribbon: "#ff9ecb" },
   coupons: { w: 17, h: 19, box: "#f1e4cc", ribbon: "#2f8a5b" },
 };
 

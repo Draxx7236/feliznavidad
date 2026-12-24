@@ -23,24 +23,19 @@ export type Memory = {
   photo?: string;
 };
 
-export type OpenWhen = {
-  label: string;
-  text: string;
-  /** Stays sealed until this time on her device. Leave out for no lock. */
-  opensAt?: string;
-};
+export type Note = { title: string; text: string };
 
-export const herName = "TODO her name";
-export const myName = "Samuel";
+export const herName = "Ana";
+export const myName = "Sam";
 
 /** The day you see each other again, like "2027-01-03". null hides it. */
-export const backTogether: string | null = null;
+export const backTogether: string | null = '2027-01-23';
 
 /* ---------- The two pixel people. Change these to look like you. ---------- */
 
 export const her: Look = {
-  skin: "#f0c09a",
-  hair: "#4a2c2a",
+  skin: "#b97237",
+  hair: "#180c0b",
   longHair: true,
   hat: "#c8383f",
   scarf: "#f4e3bf",
@@ -50,7 +45,7 @@ export const her: Look = {
 
 export const me: Look = {
   skin: "#e8b48c",
-  hair: "#2e2230",
+  hair: "#694e24",
   longHair: false,
   hat: null,
   scarf: "#c8383f",
@@ -61,108 +56,155 @@ export const me: Look = {
 /* ---------- The text box at the bottom of the screen ---------- */
 
 export const intro = [
-  `Merry Christmas Eve, ${herName}.`,
-  "I can't be there tonight, so I made you somewhere to go.",
-  "The tree's still dark, though. Could you get the lights?",
+  `Feliz Nochebuena, ${herName}.`,
+  "Esta noche no puedo estar allí, así que te hice un lugar adonde ir.",
+  "Pero el árbol sigue a oscuras. ¿Enciendes tú las luces?",
 ];
 
 export const introAgain = [
-  "You came back. I kept the fire going.",
-  "Could you get the lights again?",
+  "Volviste. Mantuve el fuego encendido.",
+  "¿Enciendes las luces otra vez?",
 ];
 
 export const afterLights = [
-  "There it is.",
-  "Five presents, and they're all for you. Open them in any order you like.",
+  "Ahí está.",
+  "Cinco regalos, y todos son para ti. Ábrelos en el orden que quieras.",
 ];
 
 export const beforeEnding = [
-  "That was the last one.",
-  "Wait. Is somebody coming?",
+  "Ese era el último.",
+  "Espera. ¿Viene alguien?",
 ];
 
 export const ending = [
-  "Is this seat taken?",
-  "I walked all the way here. It was only about sixty pixels, but still.",
-  "Whenever you open this page, I'll be right here next to you.",
+  "¿Está ocupado este asiento?",
+  "Vine caminando hasta aquí. Fueron solo unos sesenta píxeles, pero cuenta.",
+  "Cada vez que abras esta página, voy a estar aquí a tu lado.",
   // The countdown line goes here if backTogether is set.
-  `Merry Christmas, ${herName}. Love, ${myName}.`,
+  `Feliz Navidad, ${herName}. Con amor, ${myName}.`,
 ];
+
+export const countdown = (days: number) =>
+  days === 1 ? "Falta una noche para que sea de verdad." : `Faltan ${days} noches para que sea de verdad.`;
 
 /** Little things she can find by tapping around the scene. */
 export const secrets = {
-  moon: "Same moon over here. I checked.",
-  cat: "The cat has decided you're warm enough to stay near.",
-  cabin: "The light's on. The door's never locked for you.",
-  fire: "It never goes out. Hold your hands up to the screen, I won't tell.",
-  snowman: "He's been guarding the presents. He only looked inside one.",
-  herAlone: "There's room on that log for one more.",
-  together: "Shh. They're having a moment.",
+  moon: "Aquí se ve la misma luna. Ya lo comprobé.",
+  cat: "El gato decidió que eres lo bastante calentita para quedarse cerca.",
+  cabin: "La luz está encendida. Para ti, la puerta siempre está abierta.",
+  fire: "Nunca se apaga. Acerca las manos a la pantalla, no se lo cuento a nadie.",
+  snowman: "Ha estado cuidando los regalos. Solo miró dentro de uno.",
+  herAlone: "En ese tronco cabe alguien más.",
+  together: "Shh. Un poquito de intimidad, por favor.",
 };
 
-/* ---------- Present 1: the letter ---------- */
+/* ---------- Present: the letter ---------- */
 
 export const letter = {
-  greeting: `${herName},`,
+  greeting: `${herName}:`,
   paragraphs: [
-    "It's Christmas Eve and I'm not where I want to be, which is next to you.",
-    "I don't fit in a parcel, so I built you this instead. It has a tree that never drops its needles, a fire you don't have to look after, and a cat that has already taken the best spot.",
-    "I know tonight might feel quiet. If it does, leave this open for a while. Put the music on, hang something on the tree, make yourself something warm. My family will be talking over each other and I'll be thinking about you.",
-    "Save me a seat.",
+    "Es Nochebuena y no estoy donde quiero estar, que es a tu lado.",
+    "No quepo en un paquete, así que te construí esto. Tiene un árbol al que nunca se le caen las agujas, un fuego que no tienes que cuidar y un gato que ya se quedó con el mejor sitio.",
+    "Sé que esta noche puede sentirse muy callada. Si es así, deja esto abierto un rato. Pon la música, cuelga algo en el árbol, prepárate algo calentito. Mi familia estará hablando toda a la vez y yo estaré pensando en ti.",
+    "Guárdame un sitio.",
   ],
-  signoff: "Love,",
+  signoff: "Con amor,",
 };
 
-/* ---------- Present 2: memories. Add or remove as many as you want. ---------- */
+/* ---------- Present: memories. Add or remove as many as you want. ---------- */
 
 export const memories: Memory[] = [
   {
-    title: "TODO first memory, e.g. The day we met",
-    text: "TODO one or two sentences only the two of you would understand.",
-    // photo: "first.jpg",
+    title: "La primera vez que nos vimos",
+    text: "Tenía muchísimos nervios cuando te vi por primera vez, ¿te acuerdas de cómo temblaba? Pero enseguida me hiciste sentir en casa, en calma.",
+    photo: "Memory 1.jpeg",
   },
   {
-    title: "TODO second memory",
-    text: "TODO something small she might not know you remember.",
+    title: "Picnic y pintura",
+    text: "Toda la tarde me estuviste mirando, incluso cuando no estábamos pintando, y yo no dejaba de pensar: «Soy la persona con más suerte del mundo». Ojalá todos los días que vienen sean así.",
+    photo: "Memory 2.jpeg",
   },
   {
-    title: "TODO third memory",
-    text: "TODO the one that always makes you both laugh.",
+    title: "El masaje",
+    text: "Aunque dolió, yo volvería a... no, olvídalo, no quiero un masaje así nunca más jaja.",
+    photo: "Memory 3.jpeg",
   },
 ];
 
-/* ---------- Present 3: "open when" envelopes ---------- */
+/* ---------- Present: little notes ---------- */
 
-export const openWhen: OpenWhen[] = [
+export const notes: Note[] = [
   {
-    label: "Open when it feels too quiet",
-    text: "Call me. Really. I don't care if we're in the middle of dinner, I'll go and stand in the hallway. And if I miss it, I'm calling you back the second I see it.",
+    title: "Llámame",
+    text: "De verdad. No me importa si estamos en plena cena, me voy al pasillo y hablamos. Y si no alcanzo a contestar, te devuelvo la llamada en cuanto la vea.",
   },
   {
-    label: "Open when you can't sleep",
-    text: "Come and sit by the fire for a bit. Count the snowflakes. If you get past a hundred, text me the number and I'll know you were thinking about me too.",
+    title: "Junto al fuego",
+    text: "Ven a sentarte un rato junto al fuego. Cuenta los copos de nieve. Si pasas de cien, escríbeme el número y sabré que tú también estabas pensando en mí.",
   },
   {
-    label: "Open at midnight",
-    opensAt: "2026-12-25T00:00",
-    text: "It's Christmas. I wanted to be the first one to tell you, so I got here early and waited inside this envelope. Merry Christmas, my favourite person.",
+    title: "Feliz Navidad",
+    text: "Quería ser la primera persona en decírtelo, así que llegué temprano y te esperé dentro de este sobre. Feliz Navidad, mi persona favorita.",
   },
   {
-    label: "Open on Christmas morning",
-    opensAt: "2026-12-25T07:00",
-    text: "Good morning. Stay in bed as long as you want, that's an order. Then have something nice for breakfast and send me a picture of it.",
+    title: "Para mañana",
+    text: "Buenos días. Quédate en la cama todo lo que quieras, es una orden. Después desayuna algo rico y mándame una foto.",
   },
 ];
 
-/* ---------- Present 4: coupons for when you're back ---------- */
+/* ---------- Present: coupons for when you're back ---------- */
 
 export const coupons = [
-  "One breakfast in bed",
-  "One film night, your pick, no complaints from me",
-  "One hug with no time limit",
-  "One dinner, cooked by me",
-  "One whole day where you decide everything",
-  "One second Christmas, just us two",
+  "Un desayuno en la cama",
+  "Una noche de película, tú eliges y yo no me quejo",
+  "Un abrazo sin límite de tiempo",
+  "Una cena preparada por mí",
+  "Un día entero en el que tú decides todo",
+  "Una segunda Navidad, solo tú y yo",
 ];
 
-/* Present 5 is a box of ornaments. She hangs them on the tree herself. */
+/* The last present is a box of ornaments. She hangs them on the tree herself. */
+
+/* ---------- Buttons, headings and labels ---------- */
+
+export const ui = {
+  pageTitle: "Feliz Nochebuena",
+  pageDescription: "Una cosita para esta noche.",
+  lightsButton: "Encender las luces",
+  next: "Siguiente",
+  close: "Cerrar",
+  back: "Volver al fuego",
+  tapPresent: "Toca un regalo para abrirlo.",
+  stay: "Quédate todo el tiempo que quieras.",
+  startOver: "Empezar de nuevo",
+  presentsLeft: (n: number) => (n === 1 ? "Queda un regalo." : `Quedan ${n} regalos.`),
+  musicOff: "Sin música",
+  turnMusicOn: "Poner la música",
+  turnMusicOff: (song: string) => `Quitar la música, ahora suena ${song}`,
+  decorateHint: "Elige uno y toca el árbol.",
+  undo: "Deshacer",
+  done: "Listo",
+  letterTitle: "Una carta",
+  memoriesTitle: "Recuerdos",
+  previousMemory: "Anterior",
+  nextMemory: "Siguiente",
+  count: (i: number, total: number) => `${i} de ${total}`,
+  notesTitle: "Unas notitas para ti",
+  notesHint: "Léelas cuando quieras.",
+  otherNotes: "Ver las otras notas",
+  couponsTitle: "Válidos para cuando vuelva",
+  couponsHint: "Toca uno para pedirlo. No caducan nunca.",
+  claimed: "Pedido",
+  // Read aloud by screen readers.
+  present: (n: number, opened: boolean) => `Regalo ${n}${opened ? ", ya abierto" : ""}`,
+  hangOnTree: (ornament: string) => `Colgar en el árbol: ${ornament}`,
+  lightTree: "Encender las luces del árbol",
+  spots: {
+    moon: "La luna",
+    cabin: "La cabaña",
+    snowman: "El muñeco de nieve",
+    people: "El tronco junto al fuego",
+    fire: "La fogata",
+    cat: "El gato",
+  } as Record<string, string>,
+};

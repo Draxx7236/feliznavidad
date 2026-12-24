@@ -15,7 +15,7 @@ Everything she reads is in `src/content.ts`. Lines marked `TODO` have to be fill
     npm install
     npm run dev
 
-Open http://localhost:3000. Add `?peek` to the address to read the time-locked envelopes early. After the ending, "Start over" resets everything.
+Open http://localhost:3000. After the ending, "Empezar de nuevo" resets everything.
 
 ## Publish
 

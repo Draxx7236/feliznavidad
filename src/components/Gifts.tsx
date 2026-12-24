@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { coupons, letter, memories, myName, openWhen, type Memory } from "@/content";
+import { coupons, letter, memories, myName, notes, ui, type Memory } from "@/content";
 import Panel from "./Panel";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function LetterPanel({ onClose }: { onClose: () => void }) {
   return (
-    <Panel title="A letter" onClose={onClose} className="airmail p-3 [--edge:var(--color-bark)]">
+    <Panel title={ui.letterTitle} onClose={onClose} className="airmail p-3 [--edge:var(--color-bark)]">
       <div className="bg-paper px-6 py-7 text-xl leading-relaxed text-bark sm:px-10 sm:py-9">
         <p className="text-2xl">{letter.greeting}</p>
         {letter.paragraphs.map((p) => (
@@ -74,74 +74,57 @@ export function MemoriesPanel({ onClose }: { onClose: () => void }) {
   const m: Memory = memories[i];
   const arrow = "pixel-frame bg-dusk px-4 py-2 text-lg text-snow hover:bg-night disabled:opacity-40 disabled:cursor-default";
   return (
-    <Panel title="Memories" onClose={onClose} className="mx-auto max-w-sm bg-paper p-4 text-bark [--edge:var(--color-bark)]">
-      {m.photo ? <DevelopingPhoto key={i} src={`${base}/photos/${m.photo}`} alt={m.title} /> : <NightSky />}
+    <Panel title={ui.memoriesTitle} onClose={onClose} className="mx-auto max-w-sm bg-paper p-4 text-bark [--edge:var(--color-bark)]">
+      {m.photo ? <DevelopingPhoto key={i} src={`${base}/photos/${encodeURIComponent(m.photo)}`} alt={m.title} /> : <NightSky />}
       <div className="min-h-32 pt-4" aria-live="polite">
         <h2 className="text-2xl leading-tight text-holly">{m.title}</h2>
         <p className="mt-2 text-lg leading-snug">{m.text}</p>
       </div>
       {memories.length > 1 && (
         <div className="mt-4 flex items-center justify-between">
-          <button type="button" className={arrow} disabled={i === 0} onClick={() => setI(i - 1)}>Before</button>
-          <span>{i + 1} of {memories.length}</span>
-          <button type="button" className={arrow} disabled={i === memories.length - 1} onClick={() => setI(i + 1)}>After</button>
+          <button type="button" className={arrow} disabled={i === 0} onClick={() => setI(i - 1)}>{ui.previousMemory}</button>
+          <span>{ui.count(i + 1, memories.length)}</span>
+          <button type="button" className={arrow} disabled={i === memories.length - 1} onClick={() => setI(i + 1)}>{ui.nextMemory}</button>
         </div>
       )}
     </Panel>
   );
 }
 
-function whenText(iso: string) {
-  if (iso.endsWith("T00:00")) return "midnight";
-  return new Date(iso).toLocaleString("en", { weekday: "long", hour: "numeric", minute: "2-digit" });
-}
-
-export function OpenWhenPanel({ onClose }: { onClose: () => void }) {
+export function NotesPanel({ onClose }: { onClose: () => void }) {
   const [open, setOpen] = useState<number | null>(null);
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 5000);
-    return () => clearInterval(id);
-  }, []);
-  // Add ?peek to the address to read the sealed ones while you're editing.
-  const peek = new URLSearchParams(location.search).has("peek");
 
   if (open !== null)
     return (
-      <Panel title={openWhen[open].label} onClose={onClose} className="bg-paper px-6 py-7 text-bark [--edge:var(--color-bark)] sm:px-9">
-        <h2 className="text-2xl leading-tight text-holly">{openWhen[open].label}</h2>
-        <p className="mt-4 text-xl leading-relaxed">{openWhen[open].text}</p>
+      <Panel key={open} title={notes[open].title} onClose={onClose} className="bg-paper px-6 py-7 text-bark [--edge:var(--color-bark)] sm:px-9">
+        <h2 className="text-2xl leading-tight text-holly">{notes[open].title}</h2>
+        <p className="mt-4 text-xl leading-relaxed">{notes[open].text}</p>
         <button type="button" className="mt-6 text-lg underline decoration-2 underline-offset-4" onClick={() => setOpen(null)}>
-          See the other envelopes
+          {ui.otherNotes}
         </button>
       </Panel>
     );
 
   return (
-    <Panel title="Open when" onClose={onClose} className="bg-dusk p-5 [--edge:var(--color-ink)]">
-      <h2 className="text-2xl text-snow">For later tonight</h2>
-      <p className="mt-1 text-lg leading-snug text-frost">Keep these. Open one when you need it.</p>
+    <Panel key="list" title={ui.notesTitle} onClose={onClose} className="bg-dusk p-5 [--edge:var(--color-ink)]">
+      <h2 className="text-2xl text-snow">{ui.notesTitle}</h2>
+      <p className="mt-1 text-lg leading-snug text-frost">{ui.notesHint}</p>
       <ul className="mt-5 grid gap-5 sm:grid-cols-2">
-        {openWhen.map((e, i) => {
-          const locked = !!e.opensAt && !peek && now < new Date(e.opensAt).getTime();
-          return (
-            <li key={e.label}>
-              <button
-                type="button"
-                disabled={locked}
-                onClick={() => setOpen(i)}
-                className="pixel-frame relative block h-full min-h-32 w-full overflow-hidden bg-paper px-3 pt-16 pb-3 text-center text-lg leading-tight text-bark [--edge:var(--color-bark)] enabled:hover:bg-white disabled:cursor-default disabled:bg-frost"
-              >
-                <svg viewBox="0 0 40 14" preserveAspectRatio="none" shapeRendering="crispEdges" aria-hidden className="absolute inset-x-0 top-0 h-13 w-full">
-                  <path fill="#4a2c2a" opacity=".22" d="M0 0h40v2h-3v2h-4v2h-4v2h-4v2h-3v2h-4v-2h-3V8h-4V6H7V4H3V2H0z" />
-                </svg>
-                <span aria-hidden className={`absolute top-6 left-1/2 size-7 -translate-x-1/2 ${locked ? "bg-dusk" : "bg-holly"} pixel-frame ${locked ? "[--edge:var(--color-dusk)]" : "[--edge:var(--color-holly)]"}`} />
-                {e.label}
-                {locked && <span className="mt-1 block text-base text-dusk">Sealed until {whenText(e.opensAt!)}</span>}
-              </button>
-            </li>
-          );
-        })}
+        {notes.map((n, i) => (
+          <li key={n.title}>
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              className="pixel-frame relative block h-full min-h-28 w-full overflow-hidden bg-paper px-3 pt-16 pb-3 text-center text-lg leading-tight text-bark [--edge:var(--color-bark)] hover:bg-white"
+            >
+              <svg viewBox="0 0 40 14" preserveAspectRatio="none" shapeRendering="crispEdges" aria-hidden className="absolute inset-x-0 top-0 h-13 w-full">
+                <path fill="#4a2c2a" opacity=".22" d="M0 0h40v2h-3v2h-4v2h-4v2h-4v2h-3v2h-4v-2h-3V8h-4V6H7V4H3V2H0z" />
+              </svg>
+              <span aria-hidden className="pixel-frame absolute top-6 left-1/2 size-7 -translate-x-1/2 bg-holly [--edge:var(--color-holly)]" />
+              {n.title}
+            </button>
+          </li>
+        ))}
       </ul>
     </Panel>
   );
@@ -149,9 +132,9 @@ export function OpenWhenPanel({ onClose }: { onClose: () => void }) {
 
 export function CouponsPanel({ redeemed, onRedeem, onClose }: { redeemed: number[]; onRedeem: (i: number) => void; onClose: () => void }) {
   return (
-    <Panel title="Coupons" onClose={onClose} className="bg-pine p-5 [--edge:var(--color-ink)]">
-      <h2 className="text-2xl text-snow">Good for when I&apos;m back</h2>
-      <p className="mt-1 text-lg leading-snug text-snow">Tap one to claim it. They never expire.</p>
+    <Panel title={ui.couponsTitle} onClose={onClose} className="bg-pine p-5 [--edge:var(--color-ink)]">
+      <h2 className="text-2xl text-snow">{ui.couponsTitle}</h2>
+      <p className="mt-1 text-lg leading-snug text-snow">{ui.couponsHint}</p>
       <ul className="mt-4 space-y-3">
         {coupons.map((c, i) => {
           const used = redeemed.includes(i);
@@ -165,7 +148,7 @@ export function CouponsPanel({ redeemed, onRedeem, onClose }: { redeemed: number
               >
                 <span aria-hidden className="self-stretch border-r-4 border-dashed border-pine pl-9" />
                 <span className="flex-1">{c}</span>
-                {used && <span className="stamp border-4 border-holly px-2 text-holly">Claimed</span>}
+                {used && <span className="stamp border-4 border-holly px-2 text-holly">{ui.claimed}</span>}
               </button>
             </li>
           );
